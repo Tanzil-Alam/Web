@@ -85,6 +85,20 @@ document.getElementById("work-next").addEventListener("click", () => {
 });
 workTrack.addEventListener("scroll", updateWorkPagination, { passive: true });
 
+const certificateTrack = document.getElementById("certificates-track");
+const certificateCards = [...certificateTrack.querySelectorAll(".certificate__card")];
+const certificateControls = document.getElementById("certificates-controls");
+if (certificateCards.length > 1) {
+  certificateTrack.classList.add("has-multiple");
+  certificateControls.hidden = false;
+  document.getElementById("certificate-prev").addEventListener("click", () => {
+    certificateTrack.scrollBy({ left: -certificateTrack.clientWidth * .8, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  document.getElementById("certificate-next").addEventListener("click", () => {
+    certificateTrack.scrollBy({ left: certificateTrack.clientWidth * .8, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+}
+
 const testimonialTrack = document.getElementById("testimonials-track");
 document.getElementById("testimonial-prev").addEventListener("click", () => {
   testimonialTrack.scrollBy({ left: -testimonialTrack.clientWidth * .8, behavior: reduceMotion ? "auto" : "smooth" });

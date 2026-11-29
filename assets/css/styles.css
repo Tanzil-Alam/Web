@@ -121,6 +121,24 @@ h1, h2, h3, h4 { color: var(--white-color); font-family: var(--second-font); fon
 .skills__logos img[src$="githubcopilot.svg"] { background-color: #fff; }
 .skills__logos img[src$=".png"] { border-radius: .55rem; }
 
+/* Certificates */
+.certificates { padding-top: 4.5rem; }
+.certificates__container { overflow: hidden; }
+.certificates__track { display: grid; grid-auto-columns: 100%; grid-auto-flow: column; gap: 1rem; overflow-x: auto; padding: .3rem .1rem 1rem; scroll-behavior: smooth; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.certificates__track::-webkit-scrollbar { display: none; }
+.certificates__track.has-multiple { grid-auto-columns: calc((100% - 2rem) / 3); }
+.certificate__card { min-width: 0; overflow: hidden; padding: .7rem; border: 1px solid #ffffff0b; border-radius: 1rem; background: linear-gradient(145deg, hsl(var(--hue), 8%, 13%), hsl(var(--hue), 9%, 9%)); scroll-snap-align: start; transition: border-color .3s, transform .3s; }
+.certificate__card:hover { transform: translateY(-4px); border-color: hsl(var(--hue), 75%, 60%, .4); }
+.certificate__preview { display: flex; min-height: 220px; align-items: center; justify-content: center; flex-direction: column; gap: .65rem; border: 1px dashed hsl(var(--hue), 12%, 27%); border-radius: .7rem; background: radial-gradient(circle at 50% 40%, hsl(var(--hue), 26%, 17%), hsl(var(--hue), 9%, 10%) 72%); color: var(--text-color); font-size: .7rem; }
+.certificate__preview i { color: var(--first-color); font-size: 2rem; }
+.certificate__preview img { width: 100%; height: 220px; border-radius: .7rem; object-fit: contain; }
+.certificate__details { padding: .8rem .35rem .45rem; }
+.certificate__eyebrow { color: var(--first-color); font-size: .62rem; font-weight: var(--font-semi-bold); letter-spacing: .08em; }
+.certificate__name { margin-top: .25rem; font-size: .95rem; }
+.certificate__description { margin-top: .4rem; font-size: .68rem; line-height: 1.7; }
+.certificates__controls { display: flex; justify-content: center; gap: .55rem; margin-top: .5rem; }
+.certificates__controls[hidden] { display: none; }
+
 /* Testimonials */
 .testimonials { padding-top: 4.5rem; }
 .testimonials__viewport { overflow: hidden; }
@@ -194,6 +212,7 @@ h1, h2, h3, h4 { color: var(--white-color); font-family: var(--second-font); fon
   .home { min-height: 650px; }
   .about__container { gap: 7%; }
   .work__track { grid-auto-columns: calc((100% - 1rem) / 2); }
+  .certificates__track.has-multiple { grid-auto-columns: calc((100% - 1rem) / 2); }
   .testimonials__track { grid-auto-columns: calc((100% - 1rem) / 2); }
 }
 @media (max-width: 600px) {
@@ -212,6 +231,8 @@ h1, h2, h3, h4 { color: var(--white-color); font-family: var(--second-font); fon
     .skills__logos { gap: .5rem; }
     .skills__logos img { width: 38px; height: 38px; flex-basis: 38px; padding: 4px; }
   .testimonials__track { grid-auto-columns: 88%; }
+  .certificates__track.has-multiple { grid-auto-columns: 88%; }
+  .certificate__preview, .certificate__preview img { min-height: 190px; height: 190px; }
   .testimonials__card { min-height: 190px; }
   .contact__info { margin-top: .7rem; }
   .footer { margin-top: 3.5rem; }
