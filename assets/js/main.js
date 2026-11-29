@@ -88,6 +88,7 @@ workTrack.addEventListener("scroll", updateWorkPagination, { passive: true });
 const certificateTrack = document.getElementById("certificates-track");
 const certificateCards = [...certificateTrack.querySelectorAll(".work__card")];
 const certificatePagination = document.getElementById("certificates-pagination");
+const certificateControls = document.getElementById("certificates-controls");
 const certificateDots = certificateCards.map((_, index) => {
   const dot = document.createElement("button");
   dot.type = "button";
@@ -116,6 +117,12 @@ function updateCertificatePagination() {
     dot.setAttribute("aria-current", index === nearest ? "true" : "false");
   });
 }
+function updateCertificateControls() {
+  certificateControls.hidden = certificateTrack.scrollWidth <= certificateTrack.clientWidth + 1;
+}
+
+updateCertificateControls();
+window.addEventListener("resize", updateCertificateControls);
 document.getElementById("certificate-prev").addEventListener("click", () => {
   certificateTrack.scrollBy({ left: -certificateTrack.clientWidth * .78, behavior: reduceMotion ? "auto" : "smooth" });
 });
