@@ -86,18 +86,43 @@ document.getElementById("work-next").addEventListener("click", () => {
 workTrack.addEventListener("scroll", updateWorkPagination, { passive: true });
 
 const certificateTrack = document.getElementById("certificates-track");
-const certificateCards = [...certificateTrack.querySelectorAll(".certificate__card")];
-const certificateControls = document.getElementById("certificates-controls");
-if (certificateCards.length > 1) {
-  certificateTrack.classList.add("has-multiple");
-  certificateControls.hidden = false;
-  document.getElementById("certificate-prev").addEventListener("click", () => {
-    certificateTrack.scrollBy({ left: -certificateTrack.clientWidth * .8, behavior: reduceMotion ? "auto" : "smooth" });
+const certificateCards = [...certificateTrack.querySelectorAll(".work__card")];
+const certificatePagination = document.getElementById("certificates-pagination");
+const certificateDots = certificateCards.map((_, index) => {
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.className = `work__dot${index === 0 ? " active" : ""}`;
+  dot.setAttribute("aria-label", `Show certificate ${index + 1}`);
+  dot.addEventListener("click", () => {
+    certificateCards[index].scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest", inline: "start" });
   });
-  document.getElementById("certificate-next").addEventListener("click", () => {
-    certificateTrack.scrollBy({ left: certificateTrack.clientWidth * .8, behavior: reduceMotion ? "auto" : "smooth" });
+  certificatePagination.append(dot);
+  return dot;
+});
+
+function updateCertificatePagination() {
+  const trackRect = certificateTrack.getBoundingClientRect();
+  let nearest = 0;
+  let distance = Infinity;
+  certificateCards.forEach((card, index) => {
+    const currentDistance = Math.abs(card.getBoundingClientRect().left - trackRect.left);
+    if (currentDistance < distance) {
+      distance = currentDistance;
+      nearest = index;
+    }
+  });
+  certificateDots.forEach((dot, index) => {
+    dot.classList.toggle("active", index === nearest);
+    dot.setAttribute("aria-current", index === nearest ? "true" : "false");
   });
 }
+document.getElementById("certificate-prev").addEventListener("click", () => {
+  certificateTrack.scrollBy({ left: -certificateTrack.clientWidth * .78, behavior: reduceMotion ? "auto" : "smooth" });
+});
+document.getElementById("certificate-next").addEventListener("click", () => {
+  certificateTrack.scrollBy({ left: certificateTrack.clientWidth * .78, behavior: reduceMotion ? "auto" : "smooth" });
+});
+certificateTrack.addEventListener("scroll", updateCertificatePagination, { passive: true });
 
 const testimonialTrack = document.getElementById("testimonials-track");
 document.getElementById("testimonial-prev").addEventListener("click", () => {
