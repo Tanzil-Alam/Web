@@ -117,7 +117,6 @@ h1, h2, h3, h4 { color: var(--white-color); font-family: var(--second-font); fon
 .skills__logos:focus-visible { outline: 2px solid var(--first-color); outline-offset: 3px; }
 .skills__logos img { width: 42px; height: 42px; flex: 0 0 42px; padding: 5px; border-radius: .5rem; background: hsl(var(--hue), 8%, 15%); object-fit: contain; scroll-snap-align: start; transition: transform .2s, background .2s; }
 .skills__logos img:hover { transform: scale(1.08); background: hsl(var(--hue), 8%, 19%); }
-.skills__logos img[src$="kicad.svg"] { background-color: #fff; }
 .skills__logos img[src$="githubcopilot.svg"] { background-color: #fff; }
 .skills__logos img[src$=".png"] { border-radius: .55rem; }
 
