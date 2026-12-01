@@ -1,3 +1,6 @@
+# Overview
+This is a website in HTML, CSS and JS. I build it from some examples in github. I designed it so well. I will ship it in Phantom hackclub. The code is clean and fresh. Everything is working fine. I bought a domain from old shipment and now its live. It also has some SEO for search engine. The code is good. Html, css and js is fully added separatly in separate folders. I connected them together. everything is likely well at all. i will be explaining its features shortly below. 
+
 # Project Features
 
 Fully responsive portfolio website Bianca (Mobile First Methodology).
