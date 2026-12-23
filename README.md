@@ -19,4 +19,5 @@ Compatible with all modern browsers and devices.
 Portfolio by [Tanzil Alam Seyam](https://seyam.me/).
 
 Live-Preview : https://seyam.me/
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e8cb6cf7-3029-47d8-a917-742353825f7c" />
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/82172795-bfb4-4b12-af58-a3e3eb634497" />
